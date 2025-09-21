@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的名字｜個人品牌網站</title>
+  <meta name="description" content="你的名字 — 個人品牌／學生／創作者的作品與影片展示、社群連結、聯絡表單。" />
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="你的名字｜個人品牌網站" />
+  <meta property="og:description" content="作品、影片、社群與聯絡資訊" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <style>
+    /* ====== 基礎變數與排版尺度（美觀＋比例優化版） ====== */
+    :root {
+      --bg: #0b0b0c;           /* 背景 */
+      --fg: #f6f7fb;           /* 主要文字 */
+      --muted: #a7b0be;        /* 次要文字 */
+      --brand: #6aa9ff;        /* 主色 */
+      --brand-2: #4c82ff;      /* 主色深 */
+      --accent: #7ef8c4;       /* 輔助色 */
+      --card: #121316;         /* 卡片背景 */
+      --card-stroke: #23252a;  /* 邊框 */
+      --ring: #93c5fd;         /* 焦點框 */
+      --maxw: 1060px;          /* 內容最大寬度 */
+      --radius: 16px;          /* 圓角 */
+      --shadow: 0 10px 40px rgba(0,0,0,.28);
+      --step--1: clamp(12px, .8vw, 14px);
+      --step-0: 16px;
+      --step-1: clamp(18px, 1.2vw, 20px);
+      --step-2: clamp(22px, 2.2vw, 28px);
+      --step-3: clamp(28px, 3.8vw, 40px);
+      --step-4: clamp(36px, 5.2vw, 56px);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#ffffff; --fg:#0a0a0a; --muted:#5c6675; --card:#f7f8fb; --card-stroke:#e7eaf1; --ring:#3b82f6; }
+    }
+
+    /* Reset & Base */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font: var(--step-0)/1.65 system-ui,-apple-system,Segoe UI,Roboto,Noto Sans TC,PingFang TC,sans-serif; background:var(--bg); color:var(--fg); letter-spacing:.2px; }
+    img { max-width:100%; height:auto; display:block; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:100%; max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+    /* 元件：按鈕、標籤 */
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; border:1px solid var(--card-stroke); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.08)); color:var(--fg); transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease; box-shadow: var(--shadow); }
+    .btn:hover { transform: translateY(-2px); opacity:.96; }
+    .btn:focus-visible { outline:none; box-shadow:0 0 0 3px var(--ring); }
+    .btn.brand { border-color: transparent; background:linear-gradient(180deg, var(--brand), var(--brand-2)); color:#fff; }
+    .tag { font-size:var(--step--1); padding:4px 10px; border-radius:999px; border:1px solid var(--card-stroke); color:var(--muted); }
+
+    /* 導覽列 */
+    header { position:sticky; inset-block-start:0; z-index:50; backdrop-filter: blur(10px); background: color-mix(in lab, var(--bg) 86%, transparent); border-bottom:1px solid var(--card-stroke); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:68px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px; }
+    .logo { width:28px; height:28px; border-radius:8px; background: conic-gradient(from 210deg, var(--brand), var(--accent), var(--brand)); box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+    nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
+    nav a { padding:8px 10px; border-radius:10px; }
+    nav a:hover { background: color-mix(in lab, var(--card) 60%, transparent); }
+    .mobile-toggle { display:none; border:1px solid var(--card-stroke); background:transparent; color:var(--fg); padding:6px 10px; border-radius:10px; }
+    @media (max-width: 820px) {
+      nav ul { display:none; position:absolute; right:20px; top:76px; flex-direction:column; background: var(--card); border:1px solid var(--card-stroke); padding:10px; border-radius:12px; box-shadow: var(--shadow); }
+      nav ul.open { display:flex; }
+      .mobile-toggle { display:block; }
+    }
+
+    /* Hero */
+    .hero { padding: clamp(48px, 8vw, 96px) 0 40px; }
+    .hero-inner { display:grid; grid-template-columns: 1.2fr .9fr; gap:32px; align-items:center; }
+    .eyebrow { display:inline-block; margin-block-end:10px; }
+    .hero h1 { font-size: var(--step-4); line-height:1.15; margin:0 0 14px; letter-spacing:.3px; }
+    .hero p { font-size: var(--step-1); color: var(--muted); margin: 0 0 20px; }
+    .hero .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .avatar { width:min(240px, 42vw); aspect-ratio:1/1; border-radius:50%; overflow:hidden; border:6px solid color-mix(in lab, var(--brand) 40%, transparent); margin-inline-start:auto; }
+    .avatar img { width:100%; height:100%; object-fit:cover; }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .avatar { margin: 0 auto; } }
+
+    /* 區塊標題與垂直節奏 */
+    .section { padding: clamp(48px, 8vw, 80px) 0; border-top: 1px solid var(--card-stroke); }
+    .section h2 { font-size: var(--step-3); margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+
+    /* 關於我 */
+    .about { display:grid; grid-template-columns: 1.05fr 1fr; gap:20px; }
+    .card { background: var(--card); border:1px solid var(--card-stroke); border-radius: var(--radius); overflow:hidden; }
+    .card .body { padding:18px 20px; }
+    .about .card h3 { margin:0 0 8px; font-size: var(--step-2); }
+    @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+
+    /* 作品展示 */
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+    .work-card { display:flex; flex-direction:column; min-height: 100%; }
+    .work-card img { aspect-ratio: 16 / 10; object-fit: cover; }
+    .work-card .body { padding:16px 16px 18px; display:flex; flex-direction:column; gap:8px; }
+    .work-card h3 { margin:0; font-size: var(--step-1); }
+    .work-meta { color:var(--muted); font-size: var(--step--1); }
+
+    /* 影片展示 */
+    .video-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+    @media (min-width: 1100px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+    .video { border:1px solid var(--card-stroke); border-radius: var(--radius); overflow:hidden; background: var(--card); }
+    .video iframe, .video video { width:100%; aspect-ratio:16/9; display:block; }
+
+    /* 社群連結 */
+    .socials { display:flex; gap:12px; flex-wrap:wrap; }
+    .socials a { padding:10px 12px; border:1px solid var(--card-stroke); border-radius:999px; display:inline-flex; gap:8px; align-items:center; transition: background .15s ease; }
+    .socials a:hover { background: color-mix(in lab, var(--card) 60%, transparent); }
+    .socials svg { width:18px; height:18px; fill: currentColor; }
+
+    /* 聯絡表單 */
+    form.contact { display:grid; grid-template-columns: 1fr 1fr; gap:12px; background: var(--card); border:1px solid var(--card-stroke); padding:18px; border-radius: var(--radius); }
+    form.contact label { display:block; font-size: var(--step--1); color: var(--muted); margin: 0 0 6px; }
+    form.contact input, form.contact textarea { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--card-stroke); background: transparent; color: var(--fg); outline:none; }
+    form.contact input:focus, form.contact textarea:focus { box-shadow: 0 0 0 3px var(--ring); border-color: transparent; }
+    form.contact textarea { min-height: 120px; resize: vertical; }
+    form .full { grid-column: 1 / -1; }
+    @media (max-width: 700px) { form.contact { grid-template-columns: 1fr; } }
+
+    /* 頁尾 */
+    footer { padding: 30px 0 40px; border-top:1px solid var(--card-stroke); color: var(--muted); }
+    .foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#top" aria-label="首頁">你的名字</a>
+      </div>
+      <button class="mobile-toggle" aria-label="展開選單" onclick="document.querySelector('nav ul').classList.toggle('open')">選單</button>
+      <nav>
+        <ul>
+          <li><a href="#about">關於我</a></li>
+          <li><a href="#work">作品</a></li>
+          <li><a href="#videos">影片</a></li>
+          <li><a href="#socials">社群</a></li>
+          <li><a href="#contact">聯絡我</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div>
+        <span class="tag eyebrow">個人品牌 / 學生 / 創作者</span>
+        <h1>嗨，我是 <strong>你的名字</strong>。<br>用作品記錄學習與創作旅程。</h1>
+        <p>這裡是我的個人網站：我分享專案、影片與我關注的主題。如果你有合作想法或想聊聊，歡迎透過下方表單聯絡我。</p>
+        <div class="actions">
+          <a class="btn brand" href="#work">看作品</a>
+          <a class="btn" href="#contact">聯絡我</a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=800&auto=format&fit=crop" alt="你的頭像" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2>關於我</h2>
+      <p class="lead">用 3~5 句話介紹你自己（學校／專業、興趣領域、擅長工具、代表作品或目標）。</p>
+      <div class="about">
+        <article class="card">
+          <div class="body">
+            <h3>簡介</h3>
+            <p>我是 XXX，就讀於 XXX。平常關注 XX／XX／XX 主題，擅長使用 XXX（例如：HTML、CSS、Canva、Premiere、Excel）。目前正進行的專案包含 A、B、C，期待與不同領域合作。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>技能 / 工具</h3>
+            <p>• 視覺與排版：Figma / Canva / Photoshop<br>• 影片與剪輯：CapCut / Premiere Pro / DaVinci Resolve<br>• 網頁基礎：HTML / CSS / JavaScript<br>• 其他：Excel / Notion / Obsidian</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示 -->
+  <section class="section" id="work">
+    <div class="container">
+      <h2>作品展示</h2>
+      <p class="lead">挑選 6~9 件代表作品（設計、報告、寫作、攝影、網站、企劃等），每個作品可連到詳情頁或雲端檔案。</p>
+      <div class="grid" role="list">
+        <article class="card work-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=1600&auto=format&fit=crop" alt="作品一縮圖" loading="lazy" decoding="async">
+          <div class="body">
+            <div class="work-meta">UI / 網頁</div>
+            <h3>作品一標題</h3>
+            <p class="work-meta">一句話說明：此專案的目的／方法／結果。</p>
+          </div>
+        </article>
+        <article class="card work-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop" alt="作品二縮圖" loading="lazy" decoding="async">
+          <div class="body">
+            <div class="work-meta">資料分析</div>
+            <h3>作品二標題</h3>
+            <p class="work-meta">重點亮點或成果指標（例如提升 XX%）。</p>
+          </div>
+        </article>
+        <article class="card work-card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?q=80&w=1600&auto=format&fit=crop" alt="作品三縮圖" loading="lazy" decoding="async">
+          <div class="body">
+            <div class="work-meta">寫作 / 企劃</div>
+            <h3>作品三標題</h3>
+            <p class="work-meta">一句話說明。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影片展示 -->
+  <section class="section" id="videos">
+    <div class="container">
+      <h2>影片展示</h2>
+      <p class="lead">可以嵌入 YouTube / Vimeo，或直接放 MP4（建議壓小檔案）。</p>
+      <div class="video-grid">
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID1" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID2" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video">
+          <video controls preload="metadata">
+            <source src="/videos/demo.mp4" type="video/mp4">
+            你的瀏覽器不支援影片播放。
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社群連結（IG / FB / LinkedIn / YouTube） -->
+  <section class="section" id="socials">
+    <div class="container">
+      <h2>社群連結</h2>
+      <p class="lead">把你常用的平台放在這裡，方便快速找到你。</p>
+      <div class="socials" role="list">
+        <a role="listitem" href="https://linkedin.com/in/yourname" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM7.25 20H3.5V9h3.75v11zM5.38 7.5A2.13 2.13 0 1 1 5.38 3.25 2.13 2.13 0 0 1 5.38 7.5zM20.5 20h-3.75v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V20H9.06V9h3.6v1.5h.05c.5-.95 1.72-1.95 3.54-1.95 3.79 0 4.49 2.5 4.49 5.76V20z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a role="listitem" href="https://youtube.com/@yourname" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2s-.2-1.6-.8-2.3c-.7-.8-1.5-.8-1.9-.9C17.8 2.5 12 2.5 12 2.5h-.1s-5.8 0-8.8.5c-.4 0-1.2.1-1.9.9-.6.7-.8 2.3-.8 2.3S0 7.9 0 9.6v1.8c0 1.7.2 3.4.2 3.4s.2 1.6.8 2.3c.7.8 1.6.8 2 .9 1.5.1 6.8.5 8.9.5s8.8-.1 8.8-.1 1.2-.1 1.9-.9c.6-.7.8-2.3.8-2.3s.2-1.7.2-3.4V9.6c0-1.7-.2-3.4-.2-3.4zM9.6 13.9V7.6l6.1 3.1-6.1 3.2z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a role="listitem" href="https://instagram.com/yourname" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a role="listitem" href="https://facebook.com/yourname" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35C.595 0 0 .593 0 1.326v21.348C0 23.406.595 24 1.325 24h11.495v-9.294H9.691V11.01h3.129V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24l-1.918.001c-1.504 0-1.796.716-1.796 1.767v2.318h3.587l-.467 3.696h-3.12V24h6.116C23.406 24 24 23.406 24 22.674V1.326C24 .593 23.406 0 22.675 0z"/></svg>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡表單 -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>聯絡我</h2>
+      <p class="lead">填寫表單或直接寄信給我：<a href="mailto:yourname@example.com">yourname@example.com</a></p>
+      <form class="contact" action="#" method="post" novalidate>
+        <div>
+          <label for="name">你的名字</label>
+          <input id="name" name="name" type="text" placeholder="王小明" required>
+        </div>
+        <div>
+          <label for="email">電子郵件</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="full">
+          <label for="message">訊息內容</label>
+          <textarea id="message" name="message" placeholder="想合作的主題、需求、檔期或其他想說的話…" required></textarea>
+        </div>
+        <div class="full" style="display:flex; gap:10px; align-items:center;">
+          <button class="btn brand" type="submit">送出</button>
+          <span style="color:var(--muted); font-size:var(--step--1);">送出即代表同意我們使用你的聯絡資訊回覆。</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <div class="container foot">
+      <div>© <span id="y"></span> 你的名字. 保留所有權利。</div>
+      <div><a href="#top" class="tag" aria-label="回到頂部">回到頂部 ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // 年份自動更新
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
